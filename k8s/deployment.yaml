@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hello-py
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: hello-py}
+  template:
+    metadata:
+      labels: {app: hello-py}
+    spec:
+      containers:
+      - name: app
+        image: ghcr.io/${{ github.repository }}:${{ github.ref_name }}
+        ports: [{containerPort: 5000}]
+        env:
+        - name: VERSION
+          value: "${{ github.ref_name }}"
+        resources:
+          requests: {cpu: "50m", memory: "64Mi"}
+          limits:   {cpu: "200m", memory: "128Mi"}
